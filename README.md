@@ -42,6 +42,29 @@ uv run python cases/<case_dir>/main.py
 | 17 | [case17_coding_agent](cases/case17_coding_agent) | 编程 Agent：Claude Code / Cursor 的最小复刻（沙盒内自主写码-运行-修复） |
 | 18 | [case18_data_transform](cases/case18_data_transform) | 批量数据转换管道：杂乱工单 -> 严格 schema（部分成功/失败隔离/汇总报告） |
 | 19 | [case19_agent_skills](cases/case19_agent_skills) | Agent Skills：领域知识写成 SKILL.md 按需加载（Claude Code Skill 机制复刻） |
+| 20 | [case20_reasoning_paradigms](cases/case20_reasoning_paradigms) | 推理范式：ReAct / Plan-and-Execute / Reflexion 三种解法对比 |
+
+## LangChain / LangGraph 对照案例
+
+与上面 OpenAI Agents SDK 案例平行，用 LangChain / LangGraph 实现同样的核心概念，方便对照学习。
+
+| 目录 | 案例 | 主题 |
+| --- | --- | --- |
+| [langchain-cases](langchain-cases) | case0_skeleton | 裸模型调用：ChatOpenAI + Message 抽象 |
+| | case1_tools_basic | 工具调用 + 手动执行 tool_calls 循环（揭示 Agents SDK 的 Runner 自动化了什么） |
+| | case2_lcel_chain | LCEL `|` 管道：prompt → model → parser，及 batch/stream 通用接口 |
+| | case3_structured_output | `with_structured_output`：让模型直接输出 Pydantic 对象 |
+| | case4_runnable_branch | RunnableBranch / RunnablePassthrough / RunnableLambda 条件路由 |
+| | case5_rag_basic | RAG：文档分块 -> 检索 -> 注入上下文生成（防幻觉） |
+| [langgraph-cases](langgraph-cases) | case0_react_agent | 预置 ReAct Agent（langchain 1.x `create_agent`）与"消息即状态" |
+| | case1_state_graph | StateGraph 手写状态图：State / Node / 条件路由 |
+| | case2_memory | checkpointer + thread_id：多轮记忆与会话隔离 |
+| | case3_multi_agent | supervisor 多专家协作：reducer、循环派活直到 FINISH |
+| | case4_streaming | `astream_events`：token 级流式 + 工具事件 |
+| | case5_human_interrupt | `interrupt()` + `Command(resume)`：人机审批断点续跑 |
+| | case6_mini_product | 综合实战：订单客服（记忆 + 工具 + 审批闭环） |
+
+运行方式相同：`uv run python <case_dir>/main.py`。
 
 ## 学习建议
 
